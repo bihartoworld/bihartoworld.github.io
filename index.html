@@ -1,9 +1,264 @@
 <!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><title>Expense Tracker</title></head>
-<body style="font-family:sans-serif;max-width:700px;margin:40px auto;padding:16px;">
-  <h1>Expense Tracker</h1>
-  <p>Simple offline-first daily Cash, Bank &amp; UPI expense tracker for Android with private Google Drive CSV backup.</p>
-  <p><a href="/privacy.html">Privacy Policy</a></p>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Expense Tracker — Offline Daily Cash, Bank & UPI Tracker</title>
+  <meta name="description" content="Fast, offline-first daily Cash, Bank, UPI, and Bills expense tracker for Android with private Google Drive CSV backup." />
+  <style>
+    :root {
+      --bg: #000000;
+      --card: #111318;
+      --card-elevated: #171a21;
+      --border: #232732;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --emerald: #10b981;
+      --cyan: #22d3ee;
+      --amber: #f59e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 12px var(--emerald);
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--text);
+    }
+    .hero {
+      padding: 64px 0 44px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--emerald);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    h1 span {
+      color: var(--emerald);
+    }
+    .subtitle {
+      max-width: 600px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-primary {
+      background: var(--emerald);
+      color: #000000;
+    }
+    .btn-secondary {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 28px 0 48px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .card-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+    .tag-emerald { color: var(--emerald); }
+    .tag-cyan { color: var(--cyan); }
+    .tag-amber { color: var(--amber); }
+    .card h3 {
+      font-size: 1.06rem;
+      margin-bottom: 8px;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .privacy-banner {
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 56px;
+    }
+    .privacy-banner h2 {
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+    .privacy-banner p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      max-width: 560px;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    footer a { color: var(--cyan); }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="./" class="brand">
+        <span class="brand-dot"></span>
+        Expense Tracker
+      </a>
+      <nav class="nav-links">
+        <a href="./" class="active">Home</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="mailto:billioncoders@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="badge">Offline-First Android App</div>
+      <h1>Track Daily <span>Cash, Bank & UPI</span> Expenses in Seconds</h1>
+      <p class="subtitle">
+        A fast, private expense manager built for everyday Indian payments — with Cash, Bank, UPI, Credit Cards, Bills & Supplies tracking, and private Google Drive CSV backup.
+      </p>
+      <div class="actions">
+        <a href="privacy.html" class="btn btn-primary">Read Privacy Policy</a>
+        <a href="mailto:billioncoders@gmail.com" class="btn btn-secondary">Contact Support</a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="card">
+        <span class="card-tag tag-emerald">Fast Logging</span>
+        <h3>Cash, Bank, UPI & Cards</h3>
+        <p>Log daily expenses, income, and transfers with opening balance tracking, custom timestamps, and instant undo.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-cyan">Bills & Supplies</span>
+        <h3>Milk, Newspaper & Utilities</h3>
+        <p>Auto-present daily supply calendar with absent/extra quantity tracking, plus GAIL gas, electricity, and rent logs.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-amber">Private Backup</span>
+        <h3>Google Drive CSV Sync</h3>
+        <p>Back up and restore your records using your own hidden Google Drive AppData folder — zero external servers.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-emerald">Security</span>
+        <h3>Biometric App Lock</h3>
+        <p>Protect your personal financial logs with instant fingerprint or device lock, completely offline on your phone.</p>
+      </div>
+    </section>
+
+    <section class="privacy-banner">
+      <div>
+        <h2>Your financial data stays yours</h2>
+        <p>
+          Expense Tracker does not run any external tracking server, show ads, or sell your data. Everything lives locally on your device and optionally in your private Google Drive AppData folder.
+        </p>
+      </div>
+      <a href="privacy.html" class="btn btn-secondary">View Full Privacy Policy →</a>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div>© 2026 Expense Tracker. All rights reserved.</div>
+    <div>Support: <a href="mailto:billioncoders@gmail.com">billioncoders@gmail.com</a></div>
+  </footer>
 </body>
 </html>
