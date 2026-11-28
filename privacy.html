@@ -1,10 +1,286 @@
 <!DOCTYPE html>
-<html>
-<head><meta charset="utf-8"><title>Privacy Policy - Expense Tracker</title></head>
-<body style="font-family:sans-serif;max-width:700px;margin:40px auto;padding:16px;">
-  <h1>Privacy Policy - Expense Tracker</h1>
-  <p>Expense Tracker stores your financial records locally on your device. When you enable Google Drive backup, the app only accesses its own private hidden AppData folder (drive.appdata) in your Google Drive to save and restore your CSV backup.</p>
-  <p>We do not collect, store, or share your personal data on any external server.</p>
-  <p>Contact: bihartoworld@gmail.com</p>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — Expense Tracker</title>
+  <meta name="description" content="Privacy Policy for Expense Tracker Android App — offline-first local storage and private Google Drive AppData CSV backup." />
+  <style>
+    :root {
+      --bg: #000000;
+      --card: #111318;
+      --card-elevated: #171a21;
+      --border: #232732;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --emerald: #10b981;
+      --cyan: #22d3ee;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    .brand:hover { text-decoration: none; }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 12px var(--emerald);
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      font-size: 0.9rem;
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--text);
+      text-decoration: none;
+    }
+    .page-header {
+      padding: 48px 0 28px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .meta-pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--emerald);
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    .section h2 {
+      font-size: 1.12rem;
+      margin-bottom: 10px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section h2 span {
+      color: var(--emerald);
+      font-size: 0.95rem;
+    }
+    .section p {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 10px;
+    }
+    .section p:last-child { margin-bottom: 0; }
+    .section ul {
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+    .section li { margin-bottom: 8px; }
+    .section li:last-child { margin-bottom: 0; }
+    .section strong { color: var(--text); }
+    code {
+      background: var(--card-elevated);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      color: var(--cyan);
+    }
+    .contact-box {
+      background: var(--card-elevated);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 16px;
+      padding: 24px;
+      margin: 24px 0 48px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .contact-box h2 {
+      font-size: 1.12rem;
+      margin-bottom: 4px;
+    }
+    .contact-box p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .btn-mail {
+      display: inline-block;
+      background: var(--emerald);
+      color: #000000;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 11px 20px;
+      border-radius: 10px;
+    }
+    .btn-mail:hover {
+      text-decoration: none;
+      opacity: 0.92;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 38px;
+      color: var(--muted);
+      font-size: 0.86rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="./" class="brand">
+        <span class="brand-dot"></span>
+        Expense Tracker
+      </a>
+      <nav class="nav-links">
+        <a href="./">Home</a>
+        <a href="privacy.html" class="active">Privacy Policy</a>
+        <a href="mailto:billioncoders@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-header">
+      <div class="meta-pill">Last Updated: November 28, 2026</div>
+      <h1>Privacy Policy</h1>
+      <p class="lead">
+        Expense Tracker is built as an offline-first personal finance application. This policy explains how your data is stored, backed up, and protected when you use the app.
+      </p>
+    </div>
+
+    <section class="section">
+      <h2><span>01.</span> Local Storage & Offline-First Design</h2>
+      <p>
+        All financial records you create in Expense Tracker — including Cash, Bank, UPI, and Credit Card transactions, opening balances, Lend/Borrow entries, budgets, and Bills & Supplies logs — are stored <strong>locally on your Android device</strong>.
+      </p>
+      <p>
+        We do not operate any external backend database or cloud server that collects, views, or stores your personal financial data.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2><span>02.</span> Google Drive Backup & Limited Use Disclosure</h2>
+      <p>
+        Google Drive backup is completely optional. If you choose to sign in with your Google Account and enable cloud backup:
+      </p>
+      <ul>
+        <li>The app requests only the restricted <code>https://www.googleapis.com/auth/drive.appdata</code> scope.</li>
+        <li>This permission allows Expense Tracker to create, read, and update backup CSV files <strong>only inside its own hidden, private AppData folder</strong> in your Google Drive.</li>
+        <li>The app <strong>cannot</strong> see, read, modify, or delete any other files, photos, or folders in your Google Drive.</li>
+        <li>Your Google Account email is used solely to display your signed-in backup status inside the app.</li>
+      </ul>
+      <p style="margin-top: 10px;">
+        Expense Tracker's use and transfer of information received from Google APIs adheres to the
+        <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>,
+        including the Limited Use requirements.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2><span>03.</span> Device Permissions Used</h2>
+      <ul>
+        <li><strong>Biometric / Fingerprint Lock:</strong> Handled securely by the Android OS Biometric API to unlock the app. No biometric data is ever accessed or stored by Expense Tracker.</li>
+        <li><strong>Notifications:</strong> Used only for optional local daily expense reminders configured by you.</li>
+        <li><strong>Internet Access:</strong> Used strictly when you manually or automatically sync your encrypted/private CSV backup with your Google Drive AppData folder.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2><span>04.</span> No Ads, No Trackers & No Data Sharing</h2>
+      <p>
+        We do not sell, rent, trade, or share your personal or financial information with any third party. Expense Tracker contains no third-party advertising SDKs or behavioral tracking tools.
+      </p>
+    </section>
+
+    <section class="section">
+      <h2><span>05.</span> Data Retention & Deletion</h2>
+      <p>
+        You have full control over your data at all times:
+      </p>
+      <ul>
+        <li><strong>Local Data:</strong> Delete individual entries inside the app, clear app storage from Android Settings, or uninstall the app to permanently remove all local data.</li>
+        <li><strong>Google Drive Backup:</strong> You can revoke Expense Tracker's access at any time from your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google Account Permissions</a> page or remove app data via Google Drive settings.</li>
+      </ul>
+    </section>
+
+    <section class="section">
+      <h2><span>06.</span> Changes to This Policy</h2>
+      <p>
+        We may update this Privacy Policy from time to time to reflect app improvements or legal requirements. Any updates will be posted on this page with a revised "Last Updated" date.
+      </p>
+    </section>
+
+    <div class="contact-box">
+      <div>
+        <h2>Questions or Support?</h2>
+        <p>If you have any questions about this Privacy Policy or Expense Tracker, reach out anytime at <strong>billioncoders@gmail.com</strong>.</p>
+      </div>
+      <a href="mailto:billioncoders@gmail.com" class="btn-mail">Email Support</a>
+    </div>
+  </main>
+
+  <footer class="container">
+    <div>© 2026 Expense Tracker</div>
+    <div><a href="./">← Back to Home</a></div>
+  </footer>
 </body>
 </html>
