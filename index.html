@@ -4,37 +4,42 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Expense Tracker — Offline Daily Cash, Bank & UPI Tracker</title>
-  <meta name="description" content="Fast, offline-first daily Cash, Bank, UPI, and Bills expense tracker for Android with private Google Drive CSV backup." />
+  <meta name="description" content="Fast, offline-first daily Cash, Bank, UPI, Bills & Supplies expense tracker for Android with private Google Drive CSV backup." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2310b981'/%3E%3Crect x='13' y='19' width='38' height='28' rx='6' fill='%23000000'/%3E%3Crect x='37' y='29' width='16' height='8' rx='4' fill='%2310b981'/%3E%3Ccircle cx='42' cy='33' r='2.2' fill='%23000000'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #000000;
-      --card: #111318;
-      --card-elevated: #171a21;
-      --border: #232732;
+      --card: #0e1015;
+      --card-elevated: #151821;
+      --border: #20242f;
+      --border-hover: #2f3646;
       --text: #f3f4f6;
       --muted: #9ca3af;
       --emerald: #10b981;
       --cyan: #22d3ee;
       --amber: #f59e0b;
+      --purple: #a855f7;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg);
+      background:
+        radial-gradient(680px 340px at 50% -40px, rgba(16, 185, 129, 0.14), transparent 70%),
+        var(--bg);
       color: var(--text);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
     .container {
-      max-width: 920px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 0 20px;
     }
     header {
       border-bottom: 1px solid var(--border);
-      background: rgba(0, 0, 0, 0.85);
-      backdrop-filter: blur(10px);
+      background: rgba(0, 0, 0, 0.82);
+      backdrop-filter: blur(12px);
       position: sticky;
       top: 0;
       z-index: 10;
@@ -53,16 +58,14 @@
       font-size: 1.05rem;
       letter-spacing: -0.01em;
     }
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 12px var(--emerald);
+    .brand-icon {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
     }
     .nav-links {
       display: flex;
-      gap: 18px;
+      gap: 20px;
       font-size: 0.9rem;
       color: var(--muted);
     }
@@ -70,7 +73,7 @@
       color: var(--text);
     }
     .hero {
-      padding: 64px 0 44px;
+      padding: 64px 0 36px;
       text-align: center;
     }
     .badge {
@@ -82,22 +85,20 @@
       background: rgba(16, 185, 129, 0.12);
       border: 1px solid rgba(16, 185, 129, 0.35);
       color: var(--emerald);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       margin-bottom: 20px;
     }
     h1 {
-      font-size: clamp(2rem, 5vw, 3rem);
+      font-size: clamp(2.05rem, 5vw, 3.1rem);
       font-weight: 800;
       letter-spacing: -0.03em;
-      line-height: 1.15;
+      line-height: 1.14;
       margin-bottom: 16px;
     }
-    h1 span {
-      color: var(--emerald);
-    }
+    h1 span { color: var(--emerald); }
     .subtitle {
-      max-width: 600px;
+      max-width: 620px;
       margin: 0 auto 28px;
       color: var(--muted);
       font-size: 1.02rem;
@@ -107,6 +108,7 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 12px;
+      margin-bottom: 26px;
     }
     .btn {
       display: inline-flex;
@@ -116,9 +118,9 @@
       border-radius: 12px;
       font-weight: 600;
       font-size: 0.94rem;
-      transition: opacity 0.15s ease, transform 0.15s ease;
+      transition: transform 0.16s ease, border-color 0.16s ease, opacity 0.16s ease;
     }
-    .btn:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn:hover { transform: translateY(-1px); opacity: 0.94; }
     .btn-primary {
       background: var(--emerald);
       color: #000000;
@@ -128,63 +130,150 @@
       border: 1px solid var(--border);
       color: var(--text);
     }
+    .btn-secondary:hover { border-color: var(--border-hover); }
+    .trust-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 20px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .trust-strip span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .trust-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 16px;
-      margin: 28px 0 48px;
+      margin: 28px 0 40px;
+    }
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 540px) {
+      .grid { grid-template-columns: 1fr; }
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 22px;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-hover);
+      background: var(--card-elevated);
     }
     .card-tag {
       display: inline-block;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.07em;
       margin-bottom: 10px;
     }
     .tag-emerald { color: var(--emerald); }
     .tag-cyan { color: var(--cyan); }
     .tag-amber { color: var(--amber); }
+    .tag-purple { color: var(--purple); }
     .card h3 {
-      font-size: 1.06rem;
+      font-size: 1.04rem;
       margin-bottom: 8px;
+      letter-spacing: -0.01em;
     }
     .card p {
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.89rem;
+    }
+    .flow-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+    .flow-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .flow-header h2 {
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+    }
+    .flow-header span {
+      font-size: 0.8rem;
+      color: var(--cyan);
+      font-weight: 600;
+    }
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    @media (max-width: 720px) {
+      .flow-grid { grid-template-columns: 1fr; }
+    }
+    .flow-step {
+      background: #07090d;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .flow-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--emerald);
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    .flow-step h3 {
+      font-size: 0.96rem;
+      margin-bottom: 4px;
+    }
+    .flow-step p {
+      color: var(--muted);
+      font-size: 0.85rem;
     }
     .privacy-banner {
       background: var(--card-elevated);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(16, 185, 129, 0.28);
       border-radius: 18px;
-      padding: 28px;
+      padding: 26px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 18px;
-      margin-bottom: 56px;
+      margin-bottom: 52px;
     }
     .privacy-banner h2 {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       margin-bottom: 6px;
     }
     .privacy-banner p {
       color: var(--muted);
-      font-size: 0.92rem;
-      max-width: 560px;
+      font-size: 0.9rem;
+      max-width: 580px;
     }
     footer {
       border-top: 1px solid var(--border);
-      padding: 28px 0 40px;
+      padding: 26px 0 40px;
       color: var(--muted);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -198,7 +287,12 @@
   <header>
     <div class="container nav">
       <a href="./" class="brand">
-        <span class="brand-dot"></span>
+        <svg class="brand-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="16" fill="#10b981"/>
+          <rect x="13" y="19" width="38" height="28" rx="6" fill="#000000"/>
+          <rect x="37" y="29" width="16" height="8" rx="4" fill="#10b981"/>
+          <circle cx="42" cy="33" r="2.2" fill="#000000"/>
+        </svg>
         Expense Tracker
       </a>
       <nav class="nav-links">
@@ -220,28 +314,68 @@
         <a href="privacy.html" class="btn btn-primary">Read Privacy Policy</a>
         <a href="mailto:billioncoders@gmail.com" class="btn btn-secondary">Contact Support</a>
       </div>
+      <div class="trust-strip">
+        <span><i class="trust-dot"></i>100% Offline-First</span>
+        <span><i class="trust-dot"></i>Zero Ads & Trackers</span>
+        <span><i class="trust-dot"></i>Android 7.0+</span>
+        <span><i class="trust-dot"></i>Private Drive AppData CSV</span>
+      </div>
     </section>
 
     <section class="grid">
       <div class="card">
         <span class="card-tag tag-emerald">Fast Logging</span>
         <h3>Cash, Bank, UPI & Cards</h3>
-        <p>Log daily expenses, income, and transfers with opening balance tracking, custom timestamps, and instant undo.</p>
+        <p>Log daily expenses, income, and transfers with bank & UPI logos, opening balance editing, custom timestamps, and instant undo.</p>
       </div>
       <div class="card">
         <span class="card-tag tag-cyan">Bills & Supplies</span>
         <h3>Milk, Newspaper & Utilities</h3>
-        <p>Auto-present daily supply calendar with absent/extra quantity tracking, plus GAIL gas, electricity, and rent logs.</p>
+        <p>Auto-present daily supply calendar for absent or extra quantities, plus GAIL piped gas, electricity, and house rent payment history.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-purple">Lend & Borrow</span>
+        <h3>Personal Debt Ledger</h3>
+        <p>Track money lent to or borrowed from friends and family with clear pending totals and one-click settle or unsettle controls.</p>
+      </div>
+      <div class="card">
+        <span class="card-tag tag-cyan">Insights</span>
+        <h3>Subscriptions & Analytics</h3>
+        <p>Tag recurring OTT, AI, and mobile recharge spends with searchable brand logos, category budgets, and clean monthly breakdowns.</p>
       </div>
       <div class="card">
         <span class="card-tag tag-amber">Private Backup</span>
         <h3>Google Drive CSV Sync</h3>
-        <p>Back up and restore your records using your own hidden Google Drive AppData folder — zero external servers.</p>
+        <p>Automatically or instantly back up and restore your complete ledger in your own hidden Google Drive AppData folder — zero servers.</p>
       </div>
       <div class="card">
         <span class="card-tag tag-emerald">Security</span>
         <h3>Biometric App Lock</h3>
-        <p>Protect your personal financial logs with instant fingerprint or device lock, completely offline on your phone.</p>
+        <p>Protect your personal financial logs with immediate fingerprint or device lock checks, running completely offline on your phone.</p>
+      </div>
+    </section>
+
+    <section class="flow-section">
+      <div class="flow-header">
+        <h2>How Your Backup Stays 100% Private</h2>
+        <span>Scope: drive.appdata only</span>
+      </div>
+      <div class="flow-grid">
+        <div class="flow-step">
+          <div class="flow-num">STEP 01</div>
+          <h3>Stored Locally First</h3>
+          <p>Every entry is saved directly inside your phone's local Room database — works seamlessly with no internet.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">STEP 02</div>
+          <h3>Hidden Drive AppData CSV</h3>
+          <p>Optional backup writes a CSV file exclusively to Expense Tracker's private hidden AppData folder in your Drive.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-num">STEP 03</div>
+          <h3>1-Tap Restore Anytime</h3>
+          <p>Switch phones or reinstall anytime and restore all accounts, transactions, bills, and lend/borrow records in seconds.</p>
+        </div>
       </div>
     </section>
 
